@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #05060a;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #05060a;
+    color: #f4f4f5;
+    overflow-x: hidden;
+  }
+}
+
+.twin-gradient-text {
+  background: linear-gradient(95deg, #9ad4ff 0%, #cfc4ff 48%, #a6f2d8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.twin-gradient-bg {
+  background: linear-gradient(95deg, #9ad4ff 0%, #cfc4ff 48%, #a6f2d8 100%);
+}
+
+/* Feather all 4 edges smoothly into the pitch-black obsidian background */
+.hero-bots-blend {
+  mask-image: radial-gradient(
+    ellipse 82% 80% at 50% 50%,
+    black 54%,
+    transparent 96%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 82% 80% at 50% 50%,
+    black 54%,
+    transparent 96%
+  );
+}
+
+.glass-panel {
+  background: linear-gradient(
+    180deg,
+    rgba(20, 23, 35, 0.78) 0%,
+    rgba(9, 11, 18, 0.88) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow:
+    0 30px 90px -28px rgba(0, 0, 0, 0.9),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+
+.subtle-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 52px 52px;
+  mask-image: radial-gradient(ellipse 75% 50% at 50% 0%, black 15%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 50% at 50% 0%, black 15%, transparent 78%);
+}
+
+@keyframes floatSubtle {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes pulseGlow {
+  0%,
+  100% {
+    opacity: 0.42;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.04);
+  }
+}
+
+.animate-float-subtle {
+  animation: floatSubtle 5.5s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 5s ease-in-out infinite;
+}
