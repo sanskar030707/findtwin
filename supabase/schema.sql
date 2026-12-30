@@ -20,9 +20,12 @@ create table if not exists public.twin_entries (
 alter table public.twin_entries add column if not exists notify_email text;
 alter table public.twin_entries add column if not exists pin_hash text;
 
--- Fast lookups by twin code
+-- Fast lookups by twin code and newest-first waiting board
 create index if not exists idx_twin_entries_code
   on public.twin_entries (twin_code);
+
+create index if not exists idx_twin_entries_created_at
+  on public.twin_entries (created_at desc);
 
 -- Prevent accidental duplicate submissions by the same student
 create unique index if not exists idx_twin_entries_unique_student
